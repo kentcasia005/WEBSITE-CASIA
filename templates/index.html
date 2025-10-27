@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K&C Computer Solution</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+     <style>
+        /* CSS STYLES COPIED FROM THE ABOUT PAGE */
+        :root {
+            --primary: #00BCD4; /* Electric Teal/Cyan */
+            --secondary: #FF4081; /* Pink accent */
+            --dark-bg: #1e1e1e; /* Darkest background */
+            --mid-dark-bg: #1f2937; /* Background for header/nav */
+            --foreground: #f0f0f0; /* Light text */
+            --muted: #a0a0a0; /* Muted gray text */
+            --success-color: #00FF00; /* Green for prices/success */
+            --white: #ffffff;
+            --black: #000000;
+            --radius: 0.75rem;
+            --shadow-subtle: 0 4px 10px rgba(0, 0, 0, 0.5);
+            --shadow-primary: 0 0 20px rgba(0, 188, 212, 0.5);
+            --shadow-secondary: 0 0 15px var(--secondary);
+            --auth-button-login: #FF4081; /* Pink for Login */
+            --auth-button-signup: #3b82f6; /* Blue for Signup */
+        }
+
+        /* Base Body Styles */
+        body {
+            /* --- BACKGROUND IMAGE ADDITION START --- */
+            /* Assuming the image path is correct relative to the HTML file */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../static/image/bg.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Keeps background fixed when scrolling */
+            /* --- BACKGROUND IMAGE ADDITION END --- */
+
+            background-color: var(--dark-bg);
+            color: var(--foreground);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* --- HEADER STYLES --- */
+        .main-header {
+            background-color: var(--mid-dark-bg);
+            box-shadow: var(--shadow-subtle);
+            padding: 1.5rem 0;
+        }
+        .header-content h1 {
+            font-size: 2.2rem; /* Adjusted for better match with About */
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0;
+        }
+        .header-content p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* --- NAVIGATION STYLES (MATCHING ABOUT) --- */
+        .nav-container {
+            padding: 1rem 0;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between; /* Space-between to separate links and auth buttons */
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background-color: var(--mid-dark-bg);
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+
+        /* KEY CHANGE: Gi-force ang div nga mag-display in a row (horizontally) */
+        .nav-links > div:first-child {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links div a {
+            color: #9ca3af;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem; /* Mas lapad nga padding aron mo-spread out ang links */
+            transition: color 0.2s;
+            font-size: 1.1rem; /* Mas dako nga font size para pareha sa image */
+            font-weight: 500;
+        }
+
+        .nav-links div a:hover {
+            color: var(--white);
+        }
+
+        /* Auth Buttons (Copied logic/style from About) */
+        .signup, .login {
+            background-color: var(--auth-button-signup);
+            color: var(--white); /* Changed to white for better contrast on blue button */
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s;
+            margin-left: 0.5rem;
+        }
+        .login { background-color: var(--auth-button-login); color: var(--dark-bg); } /* Pink for login, dark text */
+        .signup:hover { background-color: #2563eb; }
+        .login:hover { background-color: #FF66AA; }
+        /* Logout button styling for consistency */
+        .logout-button {
+            background-color: #ef4444; /* Red for logout */
+            color: var(--white); /* Changed to white for better contrast */
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s;
+            margin-left: 0.5rem;
+        }
+        .logout-button:hover {
+            background-color: #dc2626;
+        }
+
+        /* Active link style (Home) */
+        .nav-links div a[href="/"] { /* Changed to use simple / for static HTML home link */
+            color: var(--primary);
+            font-weight: bold;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* --- MAIN CONTENT LAYOUT --- */
+        #home {
+            display: flex;
+            gap: 2rem;
+            padding-bottom: 4rem;
+        }
+        .product-catalogue {
+            flex: 3;
+        }
+        #cart {
+            flex: 1;
+            padding: 1.5rem;
+            background-color: #2a2a2a; /* Inner card bg from About */
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-secondary); /* Pink shadow from About */
+            height: fit-content;
+        }
+
+        /* --- CATALOGUE STYLES --- */
+        .product-catalogue h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+        .products-grid { /* Added a wrapper for the grid */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        .product-card {
+            background-color: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: var(--radius);
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 188, 212, 0.4);
+        }
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .product-card h3 {
+            font-size: 1.1rem;
+            color: var(--foreground);
+            margin: 0.5rem 0 0.25rem 0;
+        }
+        .product-card p {
+            font-weight: bold;
+            color: var(--success-color);
+            margin-bottom: 0.75rem;
+        }
+        .add-to-cart {
+            background-color: var(--success-color);
+            color: var(--dark-bg);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        .add-to-cart:hover {
+            background-color: #00CC00;
+        }
+
+        /* --- CART STYLES --- */
+        #cart h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            border-bottom: 1px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        #cart-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            margin-bottom: 1rem;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #333;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Total Section */
+        #cart .border-t {
+            border-top: 1px solid var(--muted);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        #cart p {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        #cart p span {
+            color: var(--success-color);
+            font-size: 1.5rem;
+        }
+        .buy-now-button {
+            background-color: var(--primary);
+            color: var(--dark-bg);
+            border: none;
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+        .buy-now-button:hover {
+            background-color: #00a9bd;
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.7);
+        }
+        .remove-item {
+            background: none;
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            line-height: 1;
+            padding: 0;
+        }
+        .remove-item:hover {
+            background-color: var(--secondary);
+            color: var(--dark-bg);
+        }
+
+        /* --- MODAL STYLES (IMPORTANT: All modals hidden by default) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none; /* KEY CHANGE: Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: #2a2a2a;
+            padding: 2rem;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 450px;
+            box-shadow: var(--shadow-primary);
+            border: 1px solid var(--primary);
+            color: var(--foreground);
+        }
+        .modal-content h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        .input-group input, .input-group select {
+            width: 95%;
+            padding: 0.75rem;
+            border: 1px solid #555;
+            border-radius: 0.5rem;
+            background-color: #333;
+            color: var(--foreground);
+        }
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .modal-actions button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+        .modal-actions button:not(.primary) {
+            background-color: #555;
+            color: var(--foreground);
+        }
+        .modal-actions button.primary, .modal-content button.primary {
+            background-color: var(--primary);
+            color: var(--dark-bg);
+        }
+        .modal-actions button.primary:hover {
+            background-color: #00a9bd;
+        }
+
+        #productDetailsModal .modal-content {
+            text-align: center;
+        }
+        #productDetailsModal img {
+            max-height: 200px;
+            object-fit: contain;
+            margin: 0 auto 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        #productDetailsModal p {
+            margin: 0.5rem 0;
+        }
+        #productDetailsModal #product-description {
+            color: var(--muted);
+        }
+
+        /* MEDIA QUERIES for responsiveness */
+        @media (max-width: 768px) {
+            #home {
+                flex-direction: column;
+            }
+            #cart {
+                order: -1;
+                width: 100%;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        </style>
+
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <h1>K&C Computer Solution</h1>
+            <p>Your one-stop shop for premium computer hardware</p>
+        </div>
+    </header>
+
+    <div class="container nav-container">
+        <nav class="nav-links">
+            <div>
+                 <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/services">Services</a>
+        <a href="/contact" class="active-link">Contact</a>
+            </div>
+            <div id="auth-buttons" style="display: flex; align-items: center;">
+                </div>
+        </nav>
+    </div>
+
+    <main id="home" class="container">
+
+        <section class="product-catalogue">
+            <h2>Product Catalogue</h2>
+            <div class="product-card" data-id="gpu" data-name="Graphics Card" data-price="1699" data-desc="A powerful GPU for gaming and professional rendering. Excellent performance-per-cost ratio." onclick="openProductDetails(this)">
+
+                <img src="../static/image/gpu.jpg" height="899" width="1600"/>
+                <h3>Graphics Card</h3>
+                <p>₱1,699</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('gpu', 'Graphics Card', 1699)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="cpu" data-name="Processor" data-price="599" data-desc="High-speed multi-core processor for all your computing needs. Great for multitasking." onclick="openProductDetails(this)">
+
+                <img src="../static/image/cpu.jpg" height="935" width="868"/>
+                <h3>Processor</h3>
+                <p>₱599</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('cpu', 'Processor', 599)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="ram" data-name="RAM" data-price="699" data-desc="16GB DDR4 memory module. Essential for fast system performance and gaming." onclick="openProductDetails(this)">
+
+                <img src="../static/image/ram.jpg" height="1440" width="2560"/>
+                <h3>16GB RAM</h3>
+                <p>₱699</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('ram', '16GB RAM', 699)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="ssd" data-name="SSD" data-price="399" data-desc="500GB Solid State Drive for lightning-fast boot times and application loading." onclick="openProductDetails(this)">
+
+                <img src="../static/image/sd.jpg" height="170" width="297"/>
+                <h3>500GB SSD</h3>
+                <p>₱399</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('ssd', '500GB SSD', 399)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="mobo" data-name="Motherboard" data-price="1299" data-desc="A sturdy and reliable motherboard supporting modern CPUs and high-speed RAM." onclick="openProductDetails(this)">
+
+                <img src="../static/image/mobo.jpg" height="675" width="1200"/>
+                <h3>Motherboard</h3>
+                <p>₱1,299</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('mobo', 'Motherboard', 1299)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="keyboard" data-name="Keyboard" data-price="799" data-desc="Mechanical gaming keyboard with RGB lighting and tactile response keys." onclick="openProductDetails(this)">
+
+                <img src="../static/image/keyboard.jpg" height="147" width="343"/>
+                <h3>Keyboard</h3>
+                <p>₱799</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('keyboard', 'Keyboard', 799)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="mouse" data-name="Mouse" data-price="799" data-desc="Ergonomic wired mouse with high DPI settings for precision work or gaming." onclick="openProductDetails(this)">
+
+                <img src="../static/image/mouse.jpg" height="797" width="1200"/>
+                <h3>Mouse</h3>
+                <p>₱799</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('mouse', 'Mouse', 799)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="headset" data-name="Headset" data-price="399" data-desc="Comfortable over-ear headset with clear microphone for communication." onclick="openProductDetails(this)">
+
+                <img src="../static/image/headset.jpg" height="225" width="225"/>
+                <h3>Headset</h3>
+                <p>₱399</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('headset', 'Headset', 399)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="monitor" data-name="Monitor" data-price="3999" data-desc="27-inch 144Hz Monitor with crisp display and fast response time. Perfect for competitive gaming." onclick="openProductDetails(this)">
+
+                <img src="../static/image/monito.jpg" height="256" width="197"/>
+                <h3>Monitor</h3>
+            <p>₱3,999</p>
+            <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('monitor', 'Monitor', 3999)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="casing" data-name="Cpu Casing" data-price="5999" data-desc="Full-tower CPU casing with excellent airflow and tempered glass side panel." onclick="openProductDetails(this)">
+
+                <img src="../static/image/case.jpg" height="1459" width="1241"/>
+                <h3>Cpu Casing</h3>
+                <p>₱5,999</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('casing', 'Cpu Casing', 5999)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="psu" data-name="Power Supply" data-price="2599" data-desc="750W 80+ Gold certified Power Supply Unit, providing reliable and efficient power." onclick="openProductDetails(this)">
+
+                <img src="../static/image/psu.jpg" height="1319" width="1362"/>
+                <h3>Power Supply</h3>
+                <p>₱2,599</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('psu', 'Power Supply', 2599)">Add to Cart</button>
+
+            </div>
+        </section>
+
+        <aside id="cart">
+            <h2>Shopping Cart</h2>
+            <ul id="cart-items">
+                </ul>
+            <div class="border-t">
+                <p>
+                    Total:
+                    <span>₱<span id="total-price">0</span></span>
+                </p>
+                <button class="buy-now-button" onclick="openCheckoutModal()">Proceed to Checkout</button>
+            </div>
+        </aside>
+    </main>
+
+    <div id="signupModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Sign Up</h2>
+            <div class="input-group">
+                <label for="signup-username">Username:</label>
+                <input type="text" id="signup-username">
+            </div>
+            <div class="input-group">
+                <label for="signup-email">Email:</label>
+                <input type="email" id="signup-email">
+            </div>
+            <div class="input-group" style="margin-bottom: 1.5rem;">
+                <label for="signup-password">Password:</label>
+                <input type="password" id="signup-password">
+            </div>
+            <div class="modal-actions">
+                <button onclick="submitSignup()" class="primary">Submit</button>
+                <button onclick="closeSignupModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Log In</h2>
+            <div class="input-group">
+                <label for="login-username">Username/Email:</label>
+                <input type="text" id="login-username">
+            </div>
+            <div class="input-group" style="margin-bottom: 1.5rem;">
+                <label for="login-password">Password:</label>
+                <input type="password" id="login-password">
+            </div>
+            <div class="modal-actions">
+                <button onclick="submitLogin()" class="primary">Submit</button>
+                <button onclick="closeLoginModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Checkout Details</h2>
+            <form id="checkoutForm">
+                <h3 style="margin-top: 1rem; color: var(--primary); font-size: 1.25rem;">Shipping Information</h3>
+                <div class="input-group">
+                    <label for="shipping-name">Full Name:</label>
+                    <input type="text" id="shipping-name" required>
+                </div>
+                <div class="input-group">
+                    <label for="shipping-address">Shipping Address:</label>
+                    <input type="text" id="shipping-address" required>
+                </div>
+                <div class="input-group">
+                    <label for="shipping-contact">Contact Number:</label>
+                    <input type="tel" id="shipping-contact" required pattern="[0-9]+">
+                </div>
+
+                <h3 style="margin-top: 1.5rem; color: var(--primary); font-size: 1.25rem;">Payment Method</h3>
+                <div class="input-group">
+                    <label for="payment-method">Method:</label>
+                    <select id="payment-method" required>
+                        <option value="">Select a method</option>
+                        <option value="cod">Cash on Delivery (COD)</option>
+                        <option value="gcash">GCash</option>
+                        <option value="card">Credit/Debit Card (Simulated)</option>
+                    </select>
+                </div>
+            </form>
+
+            <div class="modal-actions">
+                <button onclick="closeCheckoutModal()">Cancel</button>
+                <button class="primary" onclick="submitCheckout()">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="productDetailsModal" class="modal-overlay">
+        <div class="modal-content">
+            <img id="product-detail-img" src="" alt="Product Image">
+            <h3 id="product-detail-name">Product Name</h3>
+            <p style="color: var(--success-color);">₱<span id="product-detail-price">0</span></p>
+            <p id="product-description" style="font-style: italic;"></p>
+            <div class="modal-actions" style="justify-content: space-between;">
+                <button id="detail-add-to-cart" class="primary" style="margin: 0; background-color: var(--success-color); color: var(--dark-bg); width: 60%;" onclick="closeProductDetailsModal()">Add to Cart & Close</button>
+                <button onclick="closeProductDetailsModal()" style="margin: 0; width: 30%;">Close</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="messageModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle">Message</h3>
+            <p id="modalBody"></p>
+            <div class="modal-actions" style="justify-content: center;">
+                <button onclick="closeMessageModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global State Variables
+        let cart = [];
+        let currentUser = null;
+        let isLoggedIn = false;
+
+        // --- Utility Functions for Modals ---
+
+        function showModal(modalId) {
+             // Use JS to make the modal visible
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            // Use JS to hide the modal
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showMessage(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').textContent = message.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            showModal('messageModal');
+        }
+
+        function closeMessageModal() {
+            closeModal('messageModal');
+        }
+
+        // --- AUTH UI Management ---
+
+        function updateAuthUI() {
+            const authButtonsContainer = document.getElementById('auth-buttons');
+            authButtonsContainer.innerHTML = '';
+
+            if (isLoggedIn && currentUser) {
+                // Logged In State: Show Username and Logout button
+                const welcomeSpan = document.createElement('span');
+                welcomeSpan.textContent = `Welcome, ${currentUser.username}!`;
+                welcomeSpan.style.color = 'var(--primary)';
+                welcomeSpan.style.marginRight = '1rem';
+                welcomeSpan.style.fontWeight = 'bold';
+
+                const logoutButton = document.createElement('button');
+                logoutButton.textContent = 'Log Out';
+                logoutButton.className = 'logout-button';
+                logoutButton.onclick = logout;
+
+                authButtonsContainer.appendChild(welcomeSpan);
+                authButtonsContainer.appendChild(logoutButton);
+            } else {
+                // Logged Out State: Show Log In and Sign Up buttons
+                authButtonsContainer.innerHTML = `
+                    <button onclick="openLoginModal()" class="login">
+                        Log In
+                    </button>
+                    <button onclick="openSignupModal()" class="signup">
+                        Sign Up
+                    </button>
+                `;
+            }
+        }
+
+        // --- SIGN UP MODAL FUNCTIONS ---
+
+        function openSignupModal() {
+            if (currentUser) {
+                showMessage('Account Exists', 'A simulated account is already registered. Please log in.');
+                return;
+            }
+            document.getElementById('signup-username').value = '';
+            document.getElementById('signup-email').value = '';
+            document.getElementById('signup-password').value = '';
+            showModal('signupModal');
+        }
+
+        function closeSignupModal() {
+            closeModal('signupModal');
+        }
+
+        function submitSignup() {
+            const username = document.getElementById('signup-username').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+
+            if (!username || !email || !password) {
+                showMessage('Signup Error', 'Please fill out all fields.');
+                return;
+            }
+
+            currentUser = { username: username, email: email, password: password };
+
+            showMessage('Registration Successful! 🎉', `Account for **${username}** created! You can now log in using your username or email.`);
+            closeSignupModal();
+        }
+
+        // --- LOG IN MODAL FUNCTIONS ---
+
+        function openLoginModal() {
+            if (!currentUser) {
+                showMessage('Login Blocked', 'No account has been registered yet. Please Sign Up first!');
+                return;
+            }
+
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            showModal('loginModal');
+        }
+
+        function closeLoginModal() {
+            closeModal('loginModal');
+        }
+
+        function submitLogin() {
+            const inputUsername = document.getElementById('login-username').value.trim();
+            const inputPassword = document.getElementById('login-password').value;
+
+            if (!inputUsername || !inputPassword) {
+                showMessage('Login Error', 'Please enter your credentials.');
+                return;
+            }
+
+            if (currentUser &&
+                (inputUsername === currentUser.username || inputUsername === currentUser.email) &&
+                inputPassword === currentUser.password) {
+
+                isLoggedIn = true;
+                showMessage('Login Successful! 🥳', `Welcome back, ${currentUser.username}! Happy shopping.`);
+                closeLoginModal();
+                updateAuthUI();
+            } else {
+                 showMessage('Login Failed', 'Invalid username/email or password. Please try again.');
+            }
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            showMessage('Logged Out', `Goodbye, ${currentUser.username}. You have been logged out.`);
+            currentUser = null;
+            updateAuthUI();
+        }
+
+        // --- PRODUCT DETAILS MODAL FUNCTIONS ---
+
+        function openProductDetails(productCard) {
+            const id = productCard.getAttribute('data-id');
+            const name = productCard.getAttribute('data-name');
+            const price = parseInt(productCard.getAttribute('data-price'));
+            const desc = productCard.getAttribute('data-desc');
+            const img_src = productCard.querySelector('img').src;
+
+            document.getElementById('product-detail-img').src = img_src;
+            document.getElementById('product-detail-name').textContent = name;
+            document.getElementById('product-detail-price').textContent = price.toLocaleString();
+            document.getElementById('product-description').textContent = desc;
+
+            const detailButton = document.getElementById('detail-add-to-cart');
+            detailButton.onclick = function() {
+                addToCart(id, name, price);
+                closeProductDetailsModal();
+            };
+
+            showModal('productDetailsModal');
+        }
+
+        function closeProductDetailsModal() {
+            closeModal('productDetailsModal');
+        }
+
+        // --- CHECKOUT MODAL FUNCTIONS ---
+
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showMessage('Checkout Blocked', 'Your cart is empty! Add items before proceeding.');
+                return;
+            }
+
+            // Force login before checkout
+            if (!isLoggedIn) {
+                 showMessage('Checkout Blocked', 'Please Log In first to proceed with your order and shipping details.');
+                 return;
+            }
+
+            // Reset form fields
+            document.getElementById('checkoutForm').reset();
+            // Show the modal
+            showModal('checkoutModal');
+        }
+
+        function closeCheckoutModal() {
+            closeModal('checkoutModal');
+        }
+
+        function submitCheckout() {
+            const name = document.getElementById('shipping-name').value.trim();
+            const address = document.getElementById('shipping-address').value.trim();
+            const contact = document.getElementById('shipping-contact').value.trim();
+            const payment = document.getElementById('payment-method').value;
+
+            if (!name || !address || !contact || !payment) {
+                showMessage('Checkout Error', 'Please fill in all shipping and payment fields.');
+                return;
+            }
+
+            const finalTotal = document.getElementById('total-price').textContent;
+
+            showMessage(
+                'Order Successfully Placed! 🎉',
+                `Total: ₱${finalTotal}\nShip to: ${name} at ${address}\nPayment: ${payment.toUpperCase()}\nThank you for your business!`
+            );
+
+            // Clear the cart after successful simulated checkout
+            cart = [];
+            updateCart();
+            closeCheckoutModal();
+        }
+
+        // --- E-commerce Logic ---
+
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+                showMessage('Item Added', `Quantity of ${name} increased to x${existingItem.quantity}.`);
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+                showMessage('Item Added', `${name} added to your cart.`);
+            }
+
+            updateCart();
+        }
+
+        function updateCart() {
+            let cartList = document.getElementById('cart-items');
+            let totalPriceDisplay = document.getElementById('total-price');
+
+            cartList.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                let li = document.createElement('li');
+                li.style.color = 'var(--muted)';
+                li.style.fontSize = '0.875rem';
+                li.style.padding = '0.5rem';
+                li.style.textAlign = 'center';
+                li.textContent = "Your cart is empty.";
+                cartList.appendChild(li);
+            } else {
+                cart.forEach((item, index) => {
+                    const subtotal = item.price * item.quantity;
+                    total += subtotal;
+
+                    let li = document.createElement('li');
+                    li.classList.add('cart-item');
+                    li.innerHTML = `
+                        <div style="flex: 1; min-width: 0; padding-right: 0.5rem;">
+                            <span style="display: block; font-weight: 600;">${item.name} </span>
+                            <span style="font-size: 0.875rem; color: var(--muted);">₱${item.price.toLocaleString()} x ${item.quantity}</span>
+                        </div>
+                        <div style="text-align: right; display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="font-weight: bold; color: var(--success-color);">₱${subtotal.toLocaleString()}</span>
+                            <button class="remove-item"
+                                    onclick="removeItem(${index})">
+                                &times;
+                            </button>
+                        </div>
+                    `;
+                    cartList.appendChild(li);
+                });
+            }
+
+            totalPriceDisplay.textContent = total.toLocaleString();
+        }
+
+        function removeItem(index) {
+            const removedItemName = cart[index].name;
+            if (cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+                showMessage('Item Updated', `Quantity of **${removedItemName}** reduced. Current quantity: ${cart[index].quantity}.`);
+            } else {
+                cart.splice(index, 1);
+                showMessage('Item Removed', `**${removedItemName}** was completely removed from the cart.`);
+            }
+
+            updateCart();
+        }
+
+        // Initialize display on load
+        window.onload = function() {
+            updateCart();
+            updateAuthUI(); // Initialize auth buttons on load
+        };
+    </script>
+</body>
+</html>

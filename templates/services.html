@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - K&C Computer Solution</title>
+      <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <h1>K&C Computer Solution</h1>
+            <p>Your one-stop shop for premium computer hardware and service</p>
+        </div>
+    </header>
+
+    <div class="container nav-container">
+        <nav class="nav-links">
+            <div>
+                 <a href="/">Home</a>
+                 <a href="/about">About</a>
+                 <a href="/services" class="active-link">Services</a>
+                 <a href="/contact">Contact</a>
+            </div>
+            <div id="auth-buttons" style="display: flex; align-items: center;">
+            </div>
+        </nav>
+    </div>
+
+    <section class="services-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Our Comprehensive IT Services 🛠️</h2>
+          <p class="section-description">We provide expert solutions from simple repairs to complete network management for homes and businesses.</p>
+        </div>
+
+        <div class="services-grid">
+
+          <div class="service-card">
+            <div class="service-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+            </div>
+            <h3>PC & Laptop Repair</h3>
+            <p>Full diagnostics and repair for all hardware and software issues. Includes screen replacement, battery service, and component upgrades.</p>
+            <a onclick="showServiceDetails('PC & Laptop Repair')" class="service-details">Learn More →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+            </div>
+            <h3>Virus & Spyware Removal</h3>
+            <p>Deep scanning and professional removal of all malicious software to restore your system's performance and security.</p>
+            <a onclick="showServiceDetails('Virus & Spyware Removal')" class="service-details">Learn More →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.55a11 11 0 0 1 14.08-2.58"></path>
+                    <path d="M19 12.45a11 11 0 0 1-14.08 2.58"></path>
+                    <circle cx="12" cy="12" r="7"></circle>
+                </svg>
+            </div>
+            <h3>Data Backup & Recovery</h3>
+            <p>Secure solutions for backing up critical data and advanced recovery techniques for lost or corrupted files from damaged drives.</p>
+            <a onclick="showServiceDetails('Data Backup & Recovery')" class="service-details">Learn More →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+            </div>
+            <h3>Home & Office Networking</h3>
+            <p>Setup and configuration of secure wired and wireless networks, including router optimization and range extension.</p>
+            <a onclick="showServiceDetails('Home & Office Networking')" class="service-details">Learn More →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l10 5.5v11L12 22 2 17.5v-11z"></path>
+                    <path d="M2 7.5l10 5.5 10-5.5"></path>
+                    <path d="M12 22v-10.5"></path>
+                </svg>
+            </div>
+            <h3>Custom PC Builds</h3>
+            <p>Consultation and assembly of tailored desktop systems for gaming, creative work, or high-performance business needs.</p>
+            <a onclick="showServiceDetails('Custom PC Builds')" class="service-details">Learn More →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3-3 3 3"></path>
+                    <path d="M12 15V8"></path>
+                    <circle cx="12" cy="12" r="10"></circle>
+                </svg>
+            </div>
+            <h3>Remote & On-Site Support</h3>
+            <p>Fast, flexible technical assistance delivered remotely or on-location to minimize disruption to your home or office workflow.</p>
+            <a onclick="showServiceDetails('Remote & On-Site Support')" class="service-details">Learn More →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div id="notification-toast"></div>
+
+    <script>
+        function showServiceDetails(serviceName) {
+            const toast = document.getElementById('notification-toast');
+
+            // Set the content for the toast notification
+            toast.textContent = `For detailed pricing and steps on our ${serviceName} service, please contact us!`;
+
+            // Show the toast
+            toast.classList.add('show');
+
+            // Hide the toast after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+    </script>
+
+</body>
+</html>

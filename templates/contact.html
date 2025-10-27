@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - K&C Computer Solution</title>
+      <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+
+
+</style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <h1>K&C Computer Solution</h1>
+            <p>Your one-stop shop for premium computer hardware and service</p>
+        </div>
+    </header>
+
+    <div class="container nav-container">
+        <nav class="nav-links">
+            <div>
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/services">Services</a>
+                <a href="/contact" class="active-link">Contact</a>
+            </div>
+            <div id="auth-buttons" style="display: flex; align-items: center;">
+            </div>
+        </nav>
+    </div>
+
+    <section class="contact-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Get In Touch With Us 📧</h2>
+          <p class="section-description">We're here to help! Fill out the form or use the contact details below for fast and expert support.</p>
+        </div>
+
+        <div id="contact-form-wrapper" class="contact-main-grid">
+
+            <div class="contact-card contact-form-container">
+                <h2 class="info-container-heading">Send Us a Message</h2>
+                <form id="contact-form" action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Your Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Kent Casia">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="kentcasia83@gmail.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required placeholder="Computer Repair Inquiry">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message / Concern</label>
+                        <textarea id="message" name="message" required placeholder="Describe your issue or question..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        Submit Inquiry
+                    </button>
+                </form>
+            </div>
+
+            <div class="contact-card contact-info-wrapper">
+                <h2 class="info-container-heading">Our Contact Information</h2>
+                <div class="contact-info-list">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 3.08 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </div>
+                        <div class="info-content">
+                            <h3>Call Us</h3>
+                            <a href="09285421401">+63 928 542 1401</a>
+                            <p>Mon - Sat: 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <div class="info-content">
+                            <h3>Email Us</h3>
+                            <a href="mailto:k&c-computers.com">k&c-computers.com</a>
+                            <p>We aim to reply within 24 hours.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 11-9 11s-9-4-9-11a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </div>
+                        <div class="info-content">
+                            <h3>Our Location</h3>
+                            <p>Unit 2B, Tech Hub Plaza, Magallanes St.,</p>
+                            <p>Cebu City, 6000 Cebu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="success-message" class="success-message">
+            <h2>
+                <svg class="success-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                Inquiry Sent Successfully!
+            </h2>
+            <p>Thank you! We've received your message. We aim to respond to your email address (or phone number if provided) within 24 hours. Please check your spam folder.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            // Prevent the form from submitting normally (which would refresh the page)
+            event.preventDefault();
+
+            // Hide the main contact form grid
+            document.getElementById('contact-form-wrapper').style.display = 'none';
+
+            // Hide the map placeholder (optional, but makes the success message cleaner)
+            document.querySelector('.map-placeholder').style.display = 'none';
+
+            // Show the success message card
+            document.getElementById('success-message').style.display = 'block';
+
+            // Scroll the user to the top of the section to see the message immediately
+            document.getElementById('success-message').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // Note: In a real application, server-side logic would be used here.
+        });
+    </script>
+
+</body>
+</html>
